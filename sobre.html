@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sobre | Márcia Martins Corretora em Botucatu</title><meta name="description" content="Conheça Márcia Martins, corretora de imóveis em Botucatu há 22 anos, especialista em médio e alto padrão. CRECI 66414."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8141b;--navy:#121a4d;--bg:#f7f7f9;--line:#e6e7ee;--muted:#5a5f78}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:48px;width:auto;display:block}nav{display:flex;gap:24px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}nav a.on{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:600;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:#c80d13}.btn.navy{background:var(--navy)}
+@media(max-width:760px){nav a:not(.btn){display:none}header img{height:38px}}
+.hero{padding:clamp(48px,7vw,90px) 0 clamp(28px,4vw,48px)}.kick{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font:600 clamp(2.2rem,1.2rem + 3.4vw,4rem)/1.05 'Cormorant Garamond',serif;margin:12px 0 14px}.lead{font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.65;color:var(--muted);max-width:60ch}
+h2{font:600 clamp(1.7rem,1rem + 2vw,2.6rem)/1.1 'Cormorant Garamond',serif;margin-bottom:14px}
+footer{background:var(--navy);color:#dfe2f3;margin-top:80px;padding:48px 0;font-size:14px;line-height:1.7}footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer b{color:#fff}
+</style><header><div class="wrap"><a href="index.html"><img src="logo.webp" alt="Márcia Martins Corretora de Imóveis" width="520" height="260"></a><nav><a href="index.html">Início</a><a href="imoveis.html">Imóveis</a><a href="comprar.html">Comprar</a><a href="vender.html">Vender</a><a href="sobre.html" class=on>Sobre</a><a href="contato.html">Contato</a><a class="btn" href="contato.html">Fale comigo</a></nav></div></header><style>
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(48px,7vw,90px) 0}
+.quadro3d{position:relative;aspect-ratio:4/5;width:100%}.quadro3d canvas{position:absolute;inset:-10% -10% 0;width:120%;height:110%}.q-fallback{display:none;width:100%;height:auto;border-radius:12px}.no3d .q-fallback{display:block}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}.stats div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.stats b{display:block;font:600 2rem 'Cormorant Garamond',serif;color:var(--red)}.stats span{font-size:13px;color:var(--muted)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}.vals div{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:16px;padding:22px}.vals h3{font-size:17px;margin-bottom:6px}.vals p{color:var(--muted);line-height:1.6;font-size:15px}
+.cta{margin-top:70px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(32px,5vw,56px);text-align:center}.cta p{color:#c9cdea;margin:0 auto 22px;max-width:52ch;line-height:1.6}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+</style>
+<main class="wrap"><section class="about"><div class="quadro3d"><canvas id="q3d" aria-label="Quadro com a foto de Márcia Martins"></canvas><img class="q-fallback" src="marcia_portrait.jpg" alt="Márcia Martins, corretora de imóveis em Botucatu" width="800" height="1164"></div>
+<div><div class="kick">Sobre mim</div><h1>Márcia Martins</h1><p class="lead">Sou corretora de imóveis em Botucatu há 22 anos, especialista em imóveis de médio e alto padrão. Meu trabalho é ajudar você a comprar ou vender com segurança, cuidando de cada detalhe da negociação para que a decisão seja tranquila e bem informada.</p>
+<div class="stats"><div><b>22</b><span>anos de experiência</span></div><div><b>Botucatu</b><span>atuação local</span></div><div><b>66414</b><span>CRECI</span></div></div>
+<a class="btn" href="contato.html">Fale comigo</a></div></section>
+<section><h2>Como eu trabalho</h2><div class="vals">
+<div><h3>Escuta antes de tudo</h3><p>Entendo o momento da sua família, o orçamento e o estilo de vida antes de apresentar qualquer imóvel.</p></div>
+<div><h3>Conhecimento da cidade</h3><p>Bairros, condomínios e valores reais de Botucatu, para você comparar com segurança.</p></div>
+<div><h3>Negociação transparente</h3><p>Acompanho documentação e cada etapa até a assinatura, sempre com informação clara.</p></div>
+<div><h3>Atendimento pessoal</h3><p>Você fala diretamente comigo, do primeiro contato à entrega das chaves.</p></div></div>
+<div class="cta"><h2>Vamos conversar sobre o seu imóvel?</h2><p>Quer comprar ou vender em Botucatu? Me conte o que procura e eu apresento as melhores opções.</p><a class="btn" href="contato.html">Falar com a Márcia</a></div></section></main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const cv=document.getElementById('q3d');
+try{
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;
+const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),.04).texture;s.environmentIntensity=.6;
+s.add(new THREE.HemisphereLight(0xffffff,0xe6e7ee,1.2));
+const key=new THREE.DirectionalLight(0xfff3e4,2.4);key.position.set(-1.5,2.5,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=12;key.shadow.blurSamples=16;Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:10});s.add(key);
+const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,.22,5.1);
+const wall=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.16}));wall.position.z=-.12;wall.receiveShadow=true;s.add(wall);
+const q=new THREE.Group();s.add(q);
+const W=1.2,H=1.75,P=.035,D=.045;
+const metal=new THREE.MeshPhysicalMaterial({color:0x111114,metalness:.85,roughness:.32,clearcoat:.4});
+const bar=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,D),metal);m.position.set(x,y,0);m.castShadow=true;q.add(m)};
+bar(W+P*2,P,0,H/2+P/2);bar(W+P*2,P,0,-H/2-P/2);bar(P,H,-W/2-P/2,0);bar(P,H,W/2+P/2,0);
+const pp=new THREE.Mesh(new THREE.BoxGeometry(W,H,.01),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.95}));pp.position.z=-.01;pp.castShadow=true;q.add(pp);
+const tex=new THREE.TextureLoader().load('marcia_portrait.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8});
+const ph=new THREE.Mesh(new THREE.PlaneGeometry(W-.16,H-.16),new THREE.MeshStandardMaterial({map:tex,roughness:.5}));ph.position.z=.002;q.add(ph);
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshPhysicalMaterial({transparent:true,opacity:.07,roughness:.03,clearcoat:1,color:0xffffff}));glass.position.z=.02;q.add(glass);
+const top=H/2+.55;
+const nail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.05,16),metal);nail.rotation.x=Math.PI/2;nail.position.set(0,top,-.08);s.add(nail);
+const wireM=new THREE.MeshStandardMaterial({color:0x2a2a2e,metalness:.9,roughness:.3});
+const wire=x=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(x,H/2+P,-.01),new THREE.Vector3(0,top,-.06)),1,.004,6),wireM);m.castShadow=true;return m};
+// o quadro balança a partir do prego: pivô no prego
+const hang=new THREE.Group();hang.position.set(0,top,0);s.add(hang);q.position.set(0,-top,0);hang.add(q);q.add(wire(-W*.32),wire(W*.32));
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(t)}).observe(cv);
+let ry=0,rz=0;
+function t(time){if(!vis)return;const sw=red?0:Math.sin(time*.0011)*.018;ry+=(mx*.28-ry)*.05;rz+=(sw-mx*.04-rz)*.08;hang.rotation.set(my*.05,ry,rz);r.render(s,cam);requestAnimationFrame(t)}
+requestAnimationFrame(t);
+}catch(e){document.querySelector('.quadro3d').classList.add('no3d');cv.remove()}
+</script><footer><div class="wrap"><div><b>Márcia Martins · Corretora de Imóveis</b><br>CRECI 66414 · Especialista em médio e alto padrão</div><div>Av. Prof. Raphael Laurindo, 210<br>Botucatu/SP · CEP 18610-302</div><div><a href="https://www.instagram.com/marciamartinscorretora/" target="_blank" rel="noopener">@marciamartinscorretora</a></div></div></footer></body></html>

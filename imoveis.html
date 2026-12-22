@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imóveis disponíveis | Márcia Martins Corretora em Botucatu</title><meta name="description" content="Imóveis de médio e alto padrão à venda em Botucatu com a corretora Márcia Martins, CRECI 66414."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8141b;--navy:#121a4d;--bg:#f7f7f9;--line:#e6e7ee;--muted:#5a5f78}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,sans-serif;color:var(--navy);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+header img{height:48px;width:auto;display:block}nav{display:flex;gap:24px;align-items:center}
+nav a{text-decoration:none;font-weight:500;font-size:15px}nav a.on{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff!important;font-weight:600;font-size:14px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}.btn:hover{transform:translateY(-2px);background:#c80d13}.btn.navy{background:var(--navy)}
+@media(max-width:760px){nav a:not(.btn){display:none}header img{height:38px}}
+.hero{padding:clamp(48px,7vw,90px) 0 clamp(28px,4vw,48px)}.kick{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--red);font-weight:700}
+h1{font:600 clamp(2.2rem,1.2rem + 3.4vw,4rem)/1.05 'Cormorant Garamond',serif;margin:12px 0 14px}.lead{font-size:clamp(1rem,.95rem + .3vw,1.15rem);line-height:1.65;color:var(--muted);max-width:60ch}
+h2{font:600 clamp(1.7rem,1rem + 2vw,2.6rem)/1.1 'Cormorant Garamond',serif;margin-bottom:14px}
+footer{background:var(--navy);color:#dfe2f3;margin-top:80px;padding:48px 0;font-size:14px;line-height:1.7}footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}footer b{color:#fff}
+</style><header><div class="wrap"><a href="index.html"><img src="logo.webp" alt="Márcia Martins Corretora de Imóveis" width="520" height="260"></a><nav><a href="index.html">Início</a><a href="imoveis.html" class=on>Imóveis</a><a href="comprar.html">Comprar</a><a href="vender.html">Vender</a><a href="sobre.html">Sobre</a><a href="contato.html">Contato</a><a class="btn" href="contato.html">Fale comigo</a></nav></div></header><style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 28px}.filters button{height:40px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 14px Inter;color:var(--navy);cursor:pointer}.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(18,26,77,.06);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,26,77,.12)}
+.ph{aspect-ratio:4/3;background:linear-gradient(135deg,#dfe3f1,#f4f5fa);display:grid;place-items:center;color:#9aa0bd;font-size:13px;position:relative}.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.cb h3{font-size:18px}.cb .loc{color:var(--muted);font-size:14px}
+.feat{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}.price{font:600 1.5rem 'Cormorant Garamond',serif;margin-top:auto}
+.empty{background:#fff;border:1px dashed #c9cde0;border-radius:18px;padding:40px;text-align:center;color:var(--muted)}
+.note{margin-top:26px;background:#fff6e5;border:1px solid #f3d9a4;color:#7a5a12;border-radius:12px;padding:14px 18px;font-size:14px}
+</style>
+<main class="wrap"><section class="hero"><div class="kick">Imóveis disponíveis</div><h1>Encontre seu próximo endereço em Botucatu</h1><p class="lead">Casas, apartamentos e terrenos de médio e alto padrão selecionados pessoalmente. Gostou de algum? Fale comigo e agendamos a visita.</p></section>
+<div class="filters" id="f"><button class="on" data-t="todos">Todos</button><button data-t="Casa">Casas</button><button data-t="Apartamento">Apartamentos</button><button data-t="Terreno">Terrenos</button><button data-t="Condomínio">Condomínio</button></div>
+<div class="grid" id="g"></div>
+<p class="note"><b>Para a equipe:</b> os 3 cards são exemplos de layout. Substitua pela lista real de imóveis (fotos, valores e endereços) antes de publicar.</p>
+</main>
+<script>
+const IMOVEIS=[
+ {tipo:'Casa',titulo:'Casa em condomínio (exemplo)',bairro:'Bairro a definir',quartos:3,suites:1,vagas:2,area:180,preco:'Sob consulta',foto:''},
+ {tipo:'Apartamento',titulo:'Apartamento alto padrão (exemplo)',bairro:'Bairro a definir',quartos:2,suites:1,vagas:1,area:85,preco:'Sob consulta',foto:''},
+ {tipo:'Terreno',titulo:'Terreno em condomínio (exemplo)',bairro:'Bairro a definir',quartos:0,suites:0,vagas:0,area:450,preco:'Sob consulta',foto:''}
+];
+const WA='55';
+function card(i){const msg=encodeURIComponent('Olá Márcia! Tenho interesse no imóvel: '+i.titulo);
+ return `<article class="card"><div class="ph">${i.foto?`<img src="${i.foto}" alt="${i.titulo}" loading="lazy">`:'Foto do imóvel'}<span class="tag">${i.tipo}</span></div><div class="cb"><h3>${i.titulo}</h3><div class="loc">${i.bairro} · Botucatu/SP</div><div class="feat">${i.quartos?`<span>${i.quartos} quartos</span>`:''}${i.suites?`<span>${i.suites} suíte</span>`:''}${i.vagas?`<span>${i.vagas} vagas</span>`:''}<span>${i.area} m²</span></div><div class="price">${i.preco}</div><a class="btn" href="https://wa.me/${WA}?text=${msg}" target="_blank" rel="noopener">Quero visitar</a></div></article>`}
+function render(t){const l=IMOVEIS.filter(i=>t==='todos'||i.tipo===t);document.getElementById('g').innerHTML=l.length?l.map(card).join(''):'<div class="empty">Nenhum imóvel desta categoria no momento. Me chame no WhatsApp que eu busco para você.</div>'}
+document.getElementById('f').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#f button').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.t)};render('todos');
+</script><footer><div class="wrap"><div><b>Márcia Martins · Corretora de Imóveis</b><br>CRECI 66414 · Especialista em médio e alto padrão</div><div>Av. Prof. Raphael Laurindo, 210<br>Botucatu/SP · CEP 18610-302</div><div><a href="https://www.instagram.com/marciamartinscorretora/" target="_blank" rel="noopener">@marciamartinscorretora</a></div></div></footer></body></html>
