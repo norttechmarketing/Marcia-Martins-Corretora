@@ -6,7 +6,7 @@
   .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
   .rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.z{transform:scale(.92)}
   .rv.in{opacity:1;transform:none}
-  .blob-host{position:relative;overflow:hidden}.blob-host>*:not(.blob){position:relative;z-index:1}
+  .blob-host{position:relative;overflow:hidden}body{overflow-x:hidden}.blob-host>*:not(.blob){position:relative;z-index:1}
   .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0;animation:bf 18s ease-in-out infinite alternate}
   .blob.a{width:380px;height:380px;background:#e8141b;top:-120px;right:-100px;opacity:.12}.blob.b{width:460px;height:460px;background:#3a4bbf;bottom:-180px;left:-140px;opacity:.13;animation-duration:24s;animation-delay:-6s}
   @keyframes bf{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}100%{transform:translate(-40px,-30px) scale(.95)}}
@@ -20,7 +20,7 @@
   ${red ? '.rv{opacity:1!important;transform:none!important}.blob,.btn:after,.floaty{animation:none!important}' : ''}`;
   document.head.appendChild(css);
   // seções com fundo animado
-  document.querySelectorAll('.blk,.hero,main > section,.ben-stick').forEach((s, i) => {
+  document.querySelectorAll('.blk,.ben-stick').forEach((s, i) => {
     if (s.closest('.blob-host') && s !== s.closest('.blob-host')) return;
     s.classList.add('blob-host'); const a = document.createElement('i'); a.className = 'blob ' + (i % 2 ? 'b' : 'a'); s.prepend(a);
     if (i % 3 === 0) { const b = document.createElement('i'); b.className = 'blob ' + (i % 2 ? 'a' : 'b'); s.prepend(b); }
@@ -52,4 +52,39 @@
   const gi = [...document.querySelectorAll('.g-it img')];
   if (!red && gi.length) { const f = () => { const h = innerHeight; gi.forEach(im => { const r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return; const p = (r.top + r.height / 2 - h / 2) / h; im.style.transform = `scale(1.12) translateY(${p * -18}px)`; }); }; addEventListener('scroll', f, { passive: true }); f(); }
   document.querySelectorAll('.ph-m img').forEach(i => i.classList.add('floaty'));
+})();
+
+// ===== Scroll personalizado: rolagem suave, barra lateral da marca, progresso e "voltar ao topo" =====
+(() => {
+  const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const st = document.createElement('style');
+  st.textContent = `
+  html{scrollbar-width:thin;scrollbar-color:#e8141b #eceef5}
+  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#eceef5}
+  ::-webkit-scrollbar-thumb{background:linear-gradient(#e8141b,#121a4d);border-radius:10px;border:2px solid #eceef5}
+  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(#ff2a31,#1c2672)}
+  html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+  .sc-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e8141b,#ff6b70);z-index:100;pointer-events:none}
+  .sc-top{position:fixed;right:20px;bottom:20px;z-index:90;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#121a4d;color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(18,26,77,.3);opacity:0;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
+  .sc-top.on{opacity:1;transform:none;pointer-events:auto}.sc-top:hover{background:#e8141b}
+  .sc-top svg{position:absolute;inset:-4px;width:60px;height:60px;transform:rotate(-90deg)}.sc-top circle{fill:none;stroke:#e8141b;stroke-width:3;stroke-dasharray:170;stroke-dashoffset:170;stroke-linecap:round}`;
+  document.head.appendChild(st);
+  const bar = document.createElement('div'); bar.className = 'sc-prog'; document.body.appendChild(bar);
+  const top = document.createElement('button'); top.className = 'sc-top'; top.setAttribute('aria-label', 'Voltar ao topo');
+  top.innerHTML = '<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/></svg>↑'; document.body.appendChild(top);
+  const ring = top.querySelector('circle');
+  let lenis = null;
+  const upd = () => { const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? scrollY / max : 0;
+    bar.style.transform = `scaleX(${p})`; ring.style.strokeDashoffset = 170 - 170 * p; top.classList.toggle('on', scrollY > innerHeight * .8); };
+  addEventListener('scroll', upd, { passive: true }); upd();
+  top.onclick = () => lenis ? lenis.scrollTo(0, { duration: 1.6 }) : scrollTo({ top: 0, behavior: 'smooth' });
+  if (red || matchMedia('(pointer:coarse)').matches) return; // no celular mantém a rolagem nativa
+  const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js';
+  s.onload = () => {
+    lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), wheelMultiplier: .9, smoothWheel: true });
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.length < 2) return; const el = document.querySelector(id); if (!el) return; e.preventDefault(); lenis.scrollTo(el, { offset: -20, duration: 1.6 }); }));
+    const lb = document.querySelector('.lb'); if (lb) new MutationObserver(() => lb.hidden ? lenis.start() : lenis.stop()).observe(lb, { attributes: true, attributeFilter: ['hidden'] });
+  };
+  document.head.appendChild(s);
 })();
