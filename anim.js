@@ -59,10 +59,10 @@
   const red = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const st = document.createElement('style');
   st.textContent = `
-  html{scrollbar-width:thin;scrollbar-color:#e8141b #eceef5}
-  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#eceef5}
-  ::-webkit-scrollbar-thumb{background:linear-gradient(#e8141b,#121a4d);border-radius:10px;border:2px solid #eceef5}
-  ::-webkit-scrollbar-thumb:hover{background:linear-gradient(#ff2a31,#1c2672)}
+  html{scrollbar-width:thin;scrollbar-color:#e8141b #121a4d}
+  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#121a4d}
+  ::-webkit-scrollbar-thumb{background:#e8141b;border-radius:10px;border:2px solid #121a4d}
+  ::-webkit-scrollbar-thumb:hover{background:#ff3a40}
   html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
   .sc-prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#e8141b,#ff6b70);z-index:100;pointer-events:none}
   .sc-top{position:fixed;right:20px;bottom:20px;z-index:90;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#121a4d;color:#fff;font-size:20px;display:grid;place-items:center;box-shadow:0 12px 30px rgba(18,26,77,.3);opacity:0;transform:translateY(16px) scale(.9);transition:opacity .35s,transform .35s;pointer-events:none}
