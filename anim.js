@@ -6,7 +6,7 @@
   .rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
   .rv.l{transform:translateX(-40px)}.rv.r{transform:translateX(40px)}.rv.z{transform:scale(.92)}
   .rv.in{opacity:1;transform:none}
-  .blob-host{position:relative;overflow:hidden}body{overflow-x:hidden}.blob-host>*:not(.blob){position:relative;z-index:1}
+  .blob-host{position:relative;overflow:clip}html,body{overflow-x:clip}.blob-host>*:not(.blob){position:relative;z-index:1}
   .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;pointer-events:none;z-index:0;animation:bf 18s ease-in-out infinite alternate}
   .blob.a{width:380px;height:380px;background:#e8141b;top:-120px;right:-100px;opacity:.12}.blob.b{width:460px;height:460px;background:#3a4bbf;bottom:-180px;left:-140px;opacity:.13;animation-duration:24s;animation-delay:-6s}
   @keyframes bf{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.15)}100%{transform:translate(-40px,-30px) scale(.95)}}
@@ -20,7 +20,7 @@
   ${red ? '.rv{opacity:1!important;transform:none!important}.blob,.btn:after,.floaty{animation:none!important}' : ''}`;
   document.head.appendChild(css);
   // seções com fundo animado
-  document.querySelectorAll('.blk,.ben-stick').forEach((s, i) => {
+  document.querySelectorAll('.blk').forEach((s, i) => {
     if (s.closest('.blob-host') && s !== s.closest('.blob-host')) return;
     s.classList.add('blob-host'); const a = document.createElement('i'); a.className = 'blob ' + (i % 2 ? 'b' : 'a'); s.prepend(a);
     if (i % 3 === 0) { const b = document.createElement('i'); b.className = 'blob ' + (i % 2 ? 'a' : 'b'); s.prepend(b); }
