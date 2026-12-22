@@ -23,7 +23,7 @@ footer{background:var(--navy);color:#dfe2f3;margin-top:80px;padding:48px 0;font-
 .cta{margin-top:70px;background:var(--navy);color:#fff;border-radius:24px;padding:clamp(32px,5vw,56px);text-align:center}.cta p{color:#c9cdea;margin:0 auto 22px;max-width:52ch;line-height:1.6}
 @media(max-width:800px){.about{grid-template-columns:1fr}}
 </style>
-<main class="wrap"><section class="about"><div class="quadro3d"><canvas id="q3d" aria-label="Quadro com a foto de Márcia Martins"></canvas><img class="q-fallback" src="marcia_portrait.jpg" alt="Márcia Martins, corretora de imóveis em Botucatu" width="800" height="1164"></div>
+<main class="wrap"><section class="about"><div class="quadro3d"><canvas data-quadro aria-label="Quadro com a foto de Márcia Martins"></canvas><img class="q-fallback" src="marcia_portrait.jpg" alt="Márcia Martins, corretora de imóveis em Botucatu" width="800" height="1164"></div>
 <div><div class="kick">Sobre mim</div><h1>Márcia Martins</h1><p class="lead">Sou corretora de imóveis em Botucatu há 22 anos, especialista em imóveis de médio e alto padrão. Meu trabalho é ajudar você a comprar ou vender com segurança, cuidando de cada detalhe da negociação para que a decisão seja tranquila e bem informada.</p>
 <div class="stats"><div><b>22</b><span>anos de experiência</span></div><div><b>Botucatu</b><span>atuação local</span></div><div><b>66414</b><span>CRECI</span></div></div>
 <a class="btn" href="contato.html">Fale comigo</a></div></section>
@@ -34,37 +34,5 @@ footer{background:var(--navy);color:#dfe2f3;margin-top:80px;padding:48px 0;font-
 <div><h3>Atendimento pessoal</h3><p>Você fala diretamente comigo, do primeiro contato à entrega das chaves.</p></div></div>
 <div class="cta"><h2>Vamos conversar sobre o seu imóvel?</h2><p>Quer comprar ou vender em Botucatu? Me conte o que procura e eu apresento as melhores opções.</p><a class="btn" href="contato.html">Falar com a Márcia</a></div></section></main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-const cv=document.getElementById('q3d');
-try{
-const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;
-const s=new THREE.Scene();s.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(r),.04).texture;s.environmentIntensity=.6;
-s.add(new THREE.HemisphereLight(0xffffff,0xe6e7ee,1.2));
-const key=new THREE.DirectionalLight(0xfff3e4,2.4);key.position.set(-1.5,2.5,3);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.radius=12;key.shadow.blurSamples=16;Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:10});s.add(key);
-const cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,.22,5.1);
-const wall=new THREE.Mesh(new THREE.PlaneGeometry(8,8),new THREE.ShadowMaterial({opacity:.16}));wall.position.z=-.12;wall.receiveShadow=true;s.add(wall);
-const q=new THREE.Group();s.add(q);
-const W=1.2,H=1.75,P=.035,D=.045;
-const metal=new THREE.MeshPhysicalMaterial({color:0x111114,metalness:.85,roughness:.32,clearcoat:.4});
-const bar=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,D),metal);m.position.set(x,y,0);m.castShadow=true;q.add(m)};
-bar(W+P*2,P,0,H/2+P/2);bar(W+P*2,P,0,-H/2-P/2);bar(P,H,-W/2-P/2,0);bar(P,H,W/2+P/2,0);
-const pp=new THREE.Mesh(new THREE.BoxGeometry(W,H,.01),new THREE.MeshStandardMaterial({color:0xf4f1ea,roughness:.95}));pp.position.z=-.01;pp.castShadow=true;q.add(pp);
-const tex=new THREE.TextureLoader().load('marcia_portrait.jpg',t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8});
-const ph=new THREE.Mesh(new THREE.PlaneGeometry(W-.16,H-.16),new THREE.MeshStandardMaterial({map:tex,roughness:.5}));ph.position.z=.002;q.add(ph);
-const glass=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshPhysicalMaterial({transparent:true,opacity:.07,roughness:.03,clearcoat:1,color:0xffffff}));glass.position.z=.02;q.add(glass);
-const top=H/2+.55;
-const nail=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.05,16),metal);nail.rotation.x=Math.PI/2;nail.position.set(0,top,-.08);s.add(nail);
-const wireM=new THREE.MeshStandardMaterial({color:0x2a2a2e,metalness:.9,roughness:.3});
-const wire=x=>{const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(x,H/2+P,-.01),new THREE.Vector3(0,top,-.06)),1,.004,6),wireM);m.castShadow=true;return m};
-// o quadro balança a partir do prego: pivô no prego
-const hang=new THREE.Group();hang.position.set(0,top,0);s.add(hang);q.position.set(0,-top,0);hang.add(q);q.add(wire(-W*.32),wire(W*.32));
-function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
-let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(t)}).observe(cv);
-let ry=0,rz=0;
-function t(time){if(!vis)return;const sw=red?0:Math.sin(time*.0011)*.018;ry+=(mx*.28-ry)*.05;rz+=(sw-mx*.04-rz)*.08;hang.rotation.set(my*.05,ry,rz);r.render(s,cam);requestAnimationFrame(t)}
-requestAnimationFrame(t);
-}catch(e){document.querySelector('.quadro3d').classList.add('no3d');cv.remove()}
-</script><footer><div class="wrap"><div><b>Márcia Martins · Corretora de Imóveis</b><br>CRECI 66414 · Especialista em médio e alto padrão</div><div>Av. Prof. Raphael Laurindo, 210<br>Botucatu/SP · CEP 18610-302</div><div><a href="https://www.instagram.com/marciamartinscorretora/" target="_blank" rel="noopener">@marciamartinscorretora</a></div></div></footer></body></html>
+<script type="module" src="quadro.js"></script>
+<script src="anim.js" defer></script><footer><div class="wrap"><div><b>Márcia Martins · Corretora de Imóveis</b><br>CRECI 66414 · Especialista em médio e alto padrão</div><div>Av. Prof. Raphael Laurindo, 210<br>Botucatu/SP · CEP 18610-302</div><div><a href="https://www.instagram.com/marciamartinscorretora/" target="_blank" rel="noopener">@marciamartinscorretora</a></div></div></footer></body></html>
